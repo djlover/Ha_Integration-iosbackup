@@ -6,7 +6,7 @@ import logging
 from .api import fetch_status
 
 DOMAIN = "iosbackup"
-PLATFORMS = ["sensor", "binary_sensor"]
+PLATFORMS = ["sensor", "binary_sensor", "button"]
 
 async def async_setup_entry(hass, entry):
     async def update():
