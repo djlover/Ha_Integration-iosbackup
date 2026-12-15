@@ -1,0 +1,13 @@
+{
+  "domain": "iosbackup",
+  "name": "iOS Backup",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/djlover/Ha_Integration-iosbackup",
+  "issue_tracker": "https://github.com/djlover/Ha_Integration-iosbackup/issues",
+  "codeowners": [
+    "@djlover"
+  ],
+  "iot_class": "local_polling",
+  "requirements": []
+}
