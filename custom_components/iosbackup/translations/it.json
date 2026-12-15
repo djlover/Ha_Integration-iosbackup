@@ -52,6 +52,24 @@
       },
       "last_backup_error": {
         "name": "Ultimo errore backup"
+      },
+      "overall_percent": {
+        "name": "Avanzamento backup"
+      },
+      "current_file_percent": {
+        "name": "Avanzamento file"
+      },
+      "current_bytes": {
+        "name": "Byte trasferiti file"
+      },
+      "current_total_bytes": {
+        "name": "Dimensione file"
+      },
+      "progress_phase": {
+        "name": "Fase backup"
+      },
+      "last_activity_at": {
+        "name": "Ultima attività backup"
       }
     },
     "binary_sensor": {
