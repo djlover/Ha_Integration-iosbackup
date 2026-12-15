@@ -1,9 +1,12 @@
+import logging
 import aiohttp
 from homeassistant.components.button import ButtonEntity
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .entity import BackupEntity, discover
 from .api import command
+
+_LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass, entry, async_add_entities):
     discover(entry, async_add_entities, BackupButton, ["refresh_devices"], ["start_backup", "stop_backup", "check_backup", "resume_backup"])
@@ -37,7 +40,8 @@ class BackupButton(BackupEntity, ButtonEntity):
         try:
             await command(async_get_clientsession(self.hass), self.entry.data, self.key, self.udid, identity)
         except (aiohttp.ClientError, TimeoutError, ValueError) as err:
-            detail = str(err) if isinstance(err, ValueError) else (f"HTTP {err.status}" if isinstance(err, aiohttp.ClientResponseError) else type(err).__name__)
+            detail = str(err) if type(err) is ValueError and str(err).startswith(('Cannot obtain CSRF token', 'Missing CSRF token', 'Missing operation identity', 'Missing device identity', 'Server rejected operation (HTTP ')) else (f"HTTP {err.status}" if isinstance(err, aiohttp.ClientResponseError) else type(err).__name__)
+            _LOGGER.warning("iOS Backup command %s failed: %s", self.key, detail)
             raise HomeAssistantError(f"iOS Backup command failed ({detail}); check the server console before retrying") from err
         finally:
             await self.coordinator.async_request_refresh()
