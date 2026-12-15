@@ -4,25 +4,4 @@ views:
     path: iosbackup
     icon: mdi:cellphone-arrow-down
     cards:
-      - type: markdown
-        title: iOS Backup
-        content: >-
-          {% set ids = integration_entities('iosbackup') | list %}
-          {% set devices = ids | map('device_id') | reject('none') | unique | list %}
-          {% if not ids %}Integration not configured.{% endif %}
-          {% for d in devices %}
-          **{{ device_attr(d, 'name_by_user') or device_attr(d, 'name') }}**
-
-          {% for e in device_entities(d) if e in ids and not e.startswith('button.') %}
-          - {{ state_attr(e, 'friendly_name') or e }}: {{ states(e, rounded=true, with_unit=true) }}
-          {% endfor %}
-
-          {% endfor %}
-      - type: markdown
-        title: Controls
-        content: >-
-          {% for e in integration_entities('iosbackup') if e.startswith('button.') %}
-          - [{{ state_attr(e, 'friendly_name') or e }}](/config/entities/entity/{{ e }})
-          {% endfor %}
-
-          Add native button cards for your devices using the dashboard editor.
+      - type: custom:iosbackup-card
