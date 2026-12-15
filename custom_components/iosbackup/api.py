@@ -43,4 +43,17 @@ async def command(session, config, action, udid=None, identity=None):
         path += "/" + quote(udid, safe="")
     async with session.post(base + path, auth=auth, timeout=timeout, allow_redirects=False, json=payload, headers={"X-IOSBK-CSRF": parser.token}) as response:
         if response.status not in (200, 202):
-            raise ValueError(f"Server rejected operation (HTTP {response.status})")
+            detail = f"Server rejected operation (HTTP {response.status})"
+            try:
+                payload = await response.json()
+            except (ValueError, aiohttp.ClientError):
+                payload = {}
+            if isinstance(payload, dict):
+                code = payload.get("error_code")
+                if isinstance(code, str) and 0 < len(code) <= 64 and code.isascii() and all(c.islower() or c.isdigit() or c == "_" for c in code):
+                    detail += f" [{code}]"
+                for key in ("battery", "min_battery"):
+                    value = payload.get(key)
+                    if type(value) is int and 0 <= value <= 100:
+                        detail += f" {key}={value}%"
+            raise ValueError(detail)
