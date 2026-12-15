@@ -1,0 +1,78 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "iOS Backup",
+        "data": {
+          "url": "URL",
+          "username": "Nome utente",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connessione non riuscita",
+      "invalid_auth": "Credenziali non valide"
+    },
+    "abort": {
+      "already_configured": "Già configurato"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "backup_in_progress_count": {
+        "name": "Backup attivi"
+      },
+      "device_count": {
+        "name": "Dispositivi"
+      },
+      "usb_health": {
+        "name": "Servizio USB"
+      },
+      "wifi_health": {
+        "name": "Servizio Wi-Fi"
+      },
+      "battery": {
+        "name": "Batteria"
+      },
+      "last_backup_at": {
+        "name": "Ultimo backup"
+      },
+      "backup_state": {
+        "name": "Stato backup"
+      },
+      "conn": {
+        "name": "Connessione"
+      },
+      "pairing_state": {
+        "name": "Associazione"
+      },
+      "backup_check_state": {
+        "name": "Verifica integrità"
+      },
+      "last_backup_error": {
+        "name": "Ultimo errore backup"
+      }
+    },
+    "binary_sensor": {
+      "encryption_key_configured": {
+        "name": "Chiave cifratura configurata"
+      },
+      "backup_running": {
+        "name": "Backup in corso"
+      },
+      "online": {
+        "name": "Online"
+      },
+      "charging": {
+        "name": "In carica"
+      },
+      "backup_job_active": {
+        "name": "Operazione backup attiva"
+      },
+      "backup_check_active": {
+        "name": "Verifica integrità attiva"
+      }
+    }
+  }
+}
