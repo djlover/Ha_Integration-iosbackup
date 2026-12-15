@@ -73,6 +73,23 @@
       "backup_check_active": {
         "name": "Verifica integrità attiva"
       }
+    },
+    "button": {
+      "refresh_devices": {
+        "name": "Aggiorna dispositivi"
+      },
+      "start_backup": {
+        "name": "Avvia backup"
+      },
+      "stop_backup": {
+        "name": "Interrompi backup"
+      },
+      "check_backup": {
+        "name": "Verifica backup"
+      },
+      "resume_backup": {
+        "name": "Riprendi backup automatici"
+      }
     }
   }
 }
