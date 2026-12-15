@@ -52,6 +52,24 @@
       },
       "last_backup_error": {
         "name": "Last backup error"
+      },
+      "overall_percent": {
+        "name": "Backup progress"
+      },
+      "current_file_percent": {
+        "name": "File progress"
+      },
+      "current_bytes": {
+        "name": "File bytes transferred"
+      },
+      "current_total_bytes": {
+        "name": "File size"
+      },
+      "progress_phase": {
+        "name": "Backup phase"
+      },
+      "last_activity_at": {
+        "name": "Last backup activity"
       }
     },
     "binary_sensor": {
