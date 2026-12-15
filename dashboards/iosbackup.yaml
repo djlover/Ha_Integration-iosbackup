@@ -18,15 +18,11 @@ views:
           {% endfor %}
 
           {% endfor %}
-      - type: entities
-        title: Server and devices
-        show_header_toggle: false
-        entities:
-          - sensor.ios_backup_devices
-          - sensor.ios_backup_active_backups
-          - binary_sensor.ios_backup_backup_running
       - type: markdown
         title: Controls
         content: >-
-          Open the device page under Settings → Devices & services → iOS Backup
-          for native backup controls, or add its button entities to this dashboard.
+          {% for e in integration_entities('iosbackup') if e.startswith('button.') %}
+          - [{{ state_attr(e, 'friendly_name') or e }}](/config/entities/entity/{{ e }})
+          {% endfor %}
+
+          Add native button cards for your devices using the dashboard editor.
