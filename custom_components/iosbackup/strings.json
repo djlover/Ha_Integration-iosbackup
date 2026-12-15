@@ -73,6 +73,23 @@
       "backup_check_active": {
         "name": "Integrity check active"
       }
+    },
+    "button": {
+      "refresh_devices": {
+        "name": "Refresh devices"
+      },
+      "start_backup": {
+        "name": "Start backup"
+      },
+      "stop_backup": {
+        "name": "Stop backup"
+      },
+      "check_backup": {
+        "name": "Check backup"
+      },
+      "resume_backup": {
+        "name": "Resume automatic backups"
+      }
     }
   }
 }
