@@ -1,0 +1,32 @@
+title: iOS Backup
+views:
+  - title: iOS Backup
+    path: iosbackup
+    icon: mdi:cellphone-arrow-down
+    cards:
+      - type: markdown
+        title: iOS Backup
+        content: >-
+          {% set ids = integration_entities('iosbackup') | list %}
+          {% set devices = ids | map('device_id') | reject('none') | unique | list %}
+          {% if not ids %}Integration not configured.{% endif %}
+          {% for d in devices %}
+          **{{ device_attr(d, 'name_by_user') or device_attr(d, 'name') }}**
+
+          {% for e in device_entities(d) if e in ids and not e.startswith('button.') %}
+          - {{ state_attr(e, 'friendly_name') or e }}: {{ states(e, rounded=true, with_unit=true) }}
+          {% endfor %}
+
+          {% endfor %}
+      - type: entities
+        title: Server and devices
+        show_header_toggle: false
+        entities:
+          - sensor.ios_backup_devices
+          - sensor.ios_backup_active_backups
+          - binary_sensor.ios_backup_backup_running
+      - type: markdown
+        title: Controls
+        content: >-
+          Open the device page under Settings → Devices & services → iOS Backup
+          for native backup controls, or add its button entities to this dashboard.
